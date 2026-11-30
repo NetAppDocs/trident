@@ -314,7 +314,7 @@ For more information about how to construct these objects, refer to link:../trid
 
 == Trident `StoragePool` objects
 
-Storage pools represent the distinct locations available for provisioning on each backend. For ONTAP, these correspond to aggregates in SVMs. For NetApp HCI/SolidFire, these correspond to administrator-specified QoS bands. Each storage pool has a set of distinct storage attributes, which define its performance characteristics and data protection characteristics.
+Storage pools represent the distinct locations available for provisioning on each backend. For ONTAP, these correspond to aggregates in SVMs. For SolidFire, these correspond to administrator-specified QoS bands. Each storage pool has a set of distinct storage attributes, which define its performance characteristics and data protection characteristics.
 
 Unlike the other objects here, storage pool candidates are always discovered and managed automatically.
 
@@ -446,4 +446,3 @@ If you prefer to control your own resource allocation, you can remove the Triden
 ----
 kubectl delete quota trident-csi -n trident
 ----
-

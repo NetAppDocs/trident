@@ -38,7 +38,7 @@ Trident is a fully supported open source Container Storage Interface (CSI) compl
 - *ONTAP NAS drivers*: `ontap-nas` (FlexVolume per PV), `ontap-nas-economy` (qtrees per FlexVolume), `ontap-nas-flexgroup` (FlexGroup per PV) — use NFS or SMB protocols
 - *ONTAP SAN drivers*: `ontap-san` (LUN per PV in its own FlexVolume), `ontap-san-economy` (multiple LUNs per FlexVolume) — use iSCSI, NVMe/TCP, or FC protocols
 - *Cloud platforms*: Amazon FSx for NetApp ONTAP, Azure NetApp Files (ANF), Google Cloud NetApp Volumes (GCNV), Cloud Volumes ONTAP
-- *Element software*: Used for NetApp HCI and SolidFire environments
+- *Element software*: Used for SolidFire environments
 - NAS drivers support ReadWriteMany (RWX) access mode; SAN drivers in Filesystem volume mode do not support RWX
 
 **Naming conventions and terminology:**

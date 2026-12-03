@@ -39,6 +39,12 @@ Learn what's new in NetApp Trident and Trident Protect, including enhancements, 
 
 ** Fixed Trident node pods force-detaching in-use volumes at startup after upgrading from Trident 25.10 or earlier, which caused pods to fail with `volume ... is not staged`.
 
+=== Trident Protect
+
+==== Fixes
+
+* Fixed AppMirrorRelationship (AMR) cleanup deleting resources that the Application `resourceFilter` excluded. This happened when the AMR was set back to `Established` after a failover. The cleanup now follows the `resourceFilter`. 
+
 == What's new in 26.10
 Learn what's new in NetApp Trident and Trident Protect, including enhancements, fixes, and deprecations.
 

@@ -72,7 +72,7 @@ Using the `autoExportPolicy` and `autoExportCIDRs` options, Trident can manage e
  
 Using the `autoExportPolicy` and `autoExportCIDRs` options, Trident can manage export policies automatically.	|["0.0.0.0/0", "::/0"]`
  
-|`labels` |Set of arbitrary JSON-formatted labels to apply on volumes |""
+|`labels` |Set of arbitrary JSON-formatted labels to apply to volumes on the ONTAP storage system. These are storage-volume labels, not Kubernetes labels on the PersistentVolume (PV). |""
  
 |`clientCertificate`	|Base64-encoded value of client certificate. Used for certificate-based auth |""
  
@@ -97,17 +97,17 @@ NOTE: When the aggregate is updated in SVM, it is updated in Trident automatical
  
 *Do not specify for AFX storage systems.*
  
-*Do not specify when `useBalancedPlacement` is set to `true`.*
+*Do not specify when `useBalancedPlacement` is set to `"true"`.*
  
 a|""
  
 |`useBalancedPlacement`
-a|Delegate aggregate selection for new volumes to ONTAP [Boolean]. Requires ONTAP 9.19.1 or later and `useREST` set to `true`. Cannot be combined with `aggregate`.
+a|Delegate aggregate selection for new volumes to ONTAP. Set to the string `"true"` to enable. Requires ONTAP 9.19.1 or later and `useREST` set to `true`. Cannot be combined with `aggregate`.
  
 Refer to link:ontap-balanced-placement.html[Use balanced placement with ONTAP backends] for requirements and examples.
  
-*If specified, always set to `true` for AFX storage systems on ONTAP 9.19.1 or later.*
-|`false`; `true` for AFX storage systems on ONTAP 9.19.1 or later
+*If specified, always set to `"true"` for AFX storage systems on ONTAP 9.19.1 or later.*
+|`"false"`; `"true"` for AFX storage systems on ONTAP 9.19.1 or later
  
 |`limitAggregateUsage` |Fail provisioning if usage is above this percentage. 
  
@@ -408,7 +408,7 @@ dataLIF: 10.0.0.2
 svm: svm_nfs
 username: vsadmin
 password: password
-useBalancedPlacement: true
+useBalancedPlacement: "true"
 ----
 ====
 .IPv6 addresses example

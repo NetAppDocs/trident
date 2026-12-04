@@ -70,7 +70,7 @@ Set to `true` for Trident to configure and use bidirectional CHAP as the default
 
 |`chapInitiatorSecret` |CHAP initiator secret. Required if `useCHAP=true` |""
 
-|`labels` |Set of arbitrary JSON-formatted labels to apply on volumes |""
+|`labels` |Set of arbitrary JSON-formatted labels to apply to volumes on the ONTAP storage system. These are storage-volume labels, not Kubernetes labels on the PersistentVolume (PV). |""
 
 |`chapTargetInitiatorSecret` |CHAP target initiator secret. Required if `useCHAP=true` |""
 
@@ -104,15 +104,15 @@ NOTE: When the aggregate is updated in SVM, it is updated in Trident automatical
 
 *Do not specify for ASA r2 systems*.
 
-*Do not specify when `useBalancedPlacement` is set to `true`.*
+*Do not specify when `useBalancedPlacement` is set to `"true"`.*
 
 a|""
 
 |`useBalancedPlacement`
-a|Delegate aggregate selection for new volumes to ONTAP [Boolean]. Requires ONTAP 9.19.1 or later and `useREST` set to `true`. Cannot be combined with `aggregate`.
+a|Delegate aggregate selection for new volumes to ONTAP. Set to the string `"true"` to enable. Requires ONTAP 9.19.1 or later and `useREST` set to `true`. Cannot be combined with `aggregate`.
 
 Refer to link:ontap-balanced-placement.html[Use balanced placement with ONTAP backends] for requirements and examples.
-|`false`
+|`"false"`
 
 |`limitAggregateUsage` |Fail provisioning if usage is above this percentage. 
 
@@ -436,7 +436,7 @@ managementLIF: 10.0.0.1
 svm: svm_iscsi
 username: vsadmin
 password: <password>
-useBalancedPlacement: true
+useBalancedPlacement: "true"
 ----
 ====
 

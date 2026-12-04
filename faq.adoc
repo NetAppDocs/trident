@@ -274,7 +274,7 @@ Yes, you can access the snapshot directory on the volume provisioned by Trident 
 
 === Can I set up SnapMirror for volumes through Trident?
 
-Currently, SnapMirror has to be set externally by using ONTAP CLI or OnCommand System Manager.
+Yes. Trident can create and manage volume-level SnapMirror relationships using `TridentMirrorRelationship` resources. For supported drivers and setup instructions, see link:trident-use/vol-volume-replicate.html[Replicate volumes using SnapMirror]. SVM-level SnapMirror replication must be configured outside Trident using ONTAP.
 
 === How do I restore Persistent Volumes to a specific ONTAP snapshot?
 

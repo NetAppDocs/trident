@@ -47,7 +47,7 @@ The default value of `useBalancedPlacement` depends on the storage system:
 
 |NetApp AFX (ONTAP 9.19.1 or later)
 |`true`
-|Balanced placement is required. Setting `useBalancedPlacement` to `false` causes backend validation to fail.
+|Balanced placement is required. Setting `useBalancedPlacement` to `"false"` causes backend validation to fail.
 
 |NetApp AFX (earlier than ONTAP 9.19.1)
 |`false`
@@ -61,8 +61,8 @@ The default value of `useBalancedPlacement` depends on the storage system:
 |Parameter |Description |Default
 
 |`useBalancedPlacement`
-|Delegates aggregate selection for new volumes to ONTAP. Set this option at the root of the backend configuration or on individual virtual pools.
-|`false`; `true` for AFX on ONTAP 9.19.1 or later
+|Delegates aggregate selection for new volumes to ONTAP. Set this option to the string `"true"` at the root of the backend configuration or on individual virtual pools.
+|`"false"`; `"true"` for AFX on ONTAP 9.19.1 or later
 |===
 
 == Balanced placement with virtual pools
@@ -88,7 +88,7 @@ dataLIF: 10.0.0.2
 svm: trident_svm
 username: cluster-admin
 password: <password>
-useBalancedPlacement: true
+useBalancedPlacement: "true"
 ----
 
 The following example enables balanced placement using `TridentBackendConfig`:
@@ -104,7 +104,7 @@ spec:
   backendName: nas-balanced-placement
   managementLIF: 10.0.0.1
   svm: trident_svm
-  useBalancedPlacement: true
+  useBalancedPlacement: "true"
   credentials:
     name: backend-tbc-ontap-nas-secret
 ----
@@ -123,7 +123,7 @@ password: <password>
 storage:
 - labels:
     performance: gold
-  useBalancedPlacement: true
+  useBalancedPlacement: "true"
 - labels:
     performance: bronze
 ----
@@ -136,15 +136,15 @@ Backend creation or update fails in the following cases:
 |===
 |Configuration |Result
 
-|`useBalancedPlacement: true` on ONTAP earlier than 9.19.1
+|`useBalancedPlacement: "true"` on ONTAP earlier than 9.19.1
 |Validation fails. Upgrade to ONTAP 9.19.1 or later.
 
-|`useBalancedPlacement: true` on a backend using ZAPI
+|`useBalancedPlacement: "true"` on a backend using ZAPI
 |Validation fails. Configure the backend to use REST.
 
-|`useBalancedPlacement: true` combined with specific aggregates
+|`useBalancedPlacement: "true"` combined with specific aggregates
 |Validation fails. Remove the aggregate configuration or disable balanced placement.
 
-|`useBalancedPlacement: false` on AFX with ONTAP 9.19.1 or later
+|`useBalancedPlacement: "false"` on AFX with ONTAP 9.19.1 or later
 |Validation fails. Balanced placement is required for AFX on ONTAP 9.19.1 or later.
 |===

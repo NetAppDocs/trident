@@ -49,15 +49,22 @@ a|"", `nfs`, `smb`
 
 |===
 
+== Choosing between `ontap-nas` and `ontap-nas-economy`
+
+The `ontap-nas` driver creates a dedicated FlexVol volume for each PVC. The `ontap-nas-economy` driver creates each PVC as a qtree inside a shared pool of FlexVol volumes. The `qtreesPerFlexvol` backend option controls the maximum number of qtrees Trident places in each FlexVol; it defaults to 200 and can be set from 50 to 300.
+
+Because multiple PVCs share each FlexVol with `ontap-nas-economy`, this driver can support more PVCs than an environment that creates one ONTAP volume per PVC. This is what “persistent volume usage count higher than supported ONTAP volume limits” means: the number of requested PVCs would exceed the ONTAP limit for FlexVol volumes, not that storage capacity or the ONTAP limit itself increases. Economy pools still use FlexVol volumes and qtrees, and are subject to their respective ONTAP limits.
+
+Choose `ontap-nas-economy` when the expected number of PVCs makes a dedicated FlexVol per PVC impractical and NFS or SMB meets your requirements. Use `ontap-nas` when you need a dedicated FlexVol for each PVC or need per-PVC control over FlexVol-level settings and operations. With `ontap-nas-economy`, FlexVol-level settings and operations are shared by the qtrees in that FlexVol. Review the feature differences and limitations in link:../trident-reco/integrate-trident.html[Trident integration with Kubernetes] before choosing the economy driver.
+
+
 //=== Astra Control driver compatibility
 //Astra Control provides seamless protection, disaster recovery, and mobility (moving volumes between Kubernetes clusters) for volumes created with the `ontap-nas`, `ontap-nas-flexgroup`, and `ontap-san` drivers. Refer to link:https://docs.netapp.com/us-en/astra-control-center/use/replicate_snapmirror.html#replication-prerequisites[Astra Control replication prerequisites^] for details. 
 
 [WARNING]
 ====
-
-* Use `ontap-san-economy` only if persistent volume usage count is expected to be higher than link:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html[supported ONTAP volume limits^]. 
-* Use `ontap-nas-economy` only if persistent volume usage count is expected to be  higher than link:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html[supported ONTAP volume limits^] and the `ontap-san-economy` driver cannot be used. 
-* Do not use use `ontap-nas-economy` if you anticipate the need for data protection, disaster recovery, or mobility.
+* Use `ontap-nas-economy` only when the PVC count is expected to exceed the supported ONTAP volume limits. See the explanation above and the link:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html[supported ONTAP volume limits^].
+* Do not use `ontap-nas-economy` if you anticipate the need for data protection, disaster recovery, or mobility.
 * ONTAP volume autosize is not supported with ONTAP NAS drivers. For supported SAN drivers and configuration details, see link:ontap-autosize.html[Configure ONTAP volume autosize].
 ====
 

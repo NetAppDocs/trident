@@ -41,6 +41,8 @@ The following drivers support controller scalability at general availability in 
 * `azure-netapp-files`
 * `solidfire-san`
 
+Concurrency support for `ontap-nas-economy` and `ontap-san-economy` was introduced as a Technical Preview in Trident 26.02 and became generally available in Trident 26.06. In Trident 26.10, both drivers support concurrency at GA. Enable it using the global `enableConcurrency` option described in <<enable-controller-scalability,Enable controller scalability>>; there is no separate per-driver setting.
+
 [NOTE]
 ====
 The `google-cloud-netapp-volumes` and `google-cloud-netapp-volumes-san` drivers are different. Trident supports only `google-cloud-netapp-volumes`. Do not use `google-cloud-netapp-volumes-san` in backend configurations or examples.
@@ -84,6 +86,7 @@ Before enabling controller scalability, identify the driver type for every backe
 | Trident will refuse to start and all storage operations across all backends will fail. Remove or migrate unsupported backends before enabling.
 |===
 
+[[enable-controller-scalability]]
 == Enable controller scalability
 
 The `enableConcurrency` configuration option controls controller scalability. You must explicitly enable this option during Trident installation, or when you update an existing deployment.

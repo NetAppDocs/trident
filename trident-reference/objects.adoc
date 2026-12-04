@@ -145,7 +145,7 @@ These parameters determine which Trident-managed storage pools should be utilize
 
 [cols=",,,,,",options="header",]
 |===
-|Attribute |Type |Values |Offer |Request |Supported by |media^1^ |string |hdd, hybrid, ssd |Pool contains media of this type; hybrid means both |Media type specified |ontap-nas, ontap-nas-economy, ontap-nas-flexgroup, ontap-san, solidfire-san
+|Attribute |Type |Values |Offer |Request |Supported by |media^1^ |string |hdd, hybrid, ssd |Pool advertises this media type; `hybrid` indicates both HDD and SSD |Optional media type used to filter eligible pools |ontap-nas, ontap-nas-economy, ontap-nas-flexgroup, ontap-san, solidfire-san
 
 |provisioningType |string |thin, thick |Pool supports this provisioning method |Provisioning method specified |thick: all ontap; thin: all ontap & solidfire-san
 
@@ -163,6 +163,8 @@ These parameters determine which Trident-managed storage pools should be utilize
 ^1^: Not supported by ONTAP Select systems
 
 In most cases, the values requested directly influence provisioning; for instance, requesting thick provisioning results in a thickly provisioned volume. However, an Element storage pool uses its offered IOPS minimum and maximum to set QoS values, rather than the requested value. In this case, the requested value is used only to select the storage pool.
+
+The `media` attribute is optional, including for NAS drivers. When specified, it filters pools by media type in addition to the other requested attributes. If no pool matches all requested attributes, Trident cannot provision the volume. Omit `media` unless you need to filter pools by media type.
 
 Ideally, you can use `attributes` alone to model the qualities of the storage you need to satisfy the needs of a particular class. Trident automatically discovers and selects storage pools that match _all_ of the `attributes` that you specify.
 

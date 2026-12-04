@@ -13,7 +13,7 @@ summary: Use the pointers provided here for troubleshooting issues you might enc
 [.lead]
 Use the pointers provided here for troubleshooting issues you might encounter while installing and using Trident.
 
-NOTE: For help with Trident, create a support bundle using `tridentctl logs -a -n trident` and send it to NetApp Support.
+NOTE: For help with Trident, create a support bundle by running `tridentctl logs -a -n trident`. Attach the bundle to your support case or provide it to your NetApp Support representative. To open a case, contact link:https://www.netapp.com/company/contact-us/support/[NetApp Support^].
 
 == General troubleshooting
 
@@ -163,9 +163,11 @@ kubectl patch torc <trident-orchestrator-name> --type=merge -p '{"spec":{"wipeou
 
 .Helm
 --
-To uninstall Trident and completely remove CRDs using Helm:
+To completely remove Trident and its CRDs after a Helm installation:
 ----
-kubectl patch torc trident --type=merge -p '{"spec":{"wipeout":["crds"],"uninstall":true}}'
+helm ls -n trident
+helm uninstall <release-name> -n trident
+tridentctl obliviate crd
 ----
 --
 

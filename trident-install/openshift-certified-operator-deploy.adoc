@@ -18,6 +18,8 @@ Before you begin the installation, link:../trident-get-started/requirements.html
 
 IMPORTANT: Do not delete the `TridentOrchestrator` custom resource (CR) during the uninstall process. The `TridentOrchestrator` CR preserves your backend and storage class configuration, which is required after you install the certified operator.
 
+NOTE: If you configure `k8sTimeout` in the `TridentOrchestrator` CR, specify an integer number of seconds (for example, `180`). Do not append a duration suffix such as `s` (`180s` is invalid).
+
 == Switch from the community operator
 
 .Steps

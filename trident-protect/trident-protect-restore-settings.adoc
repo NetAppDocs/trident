@@ -33,12 +33,36 @@ storageClassMapping:
 ----
 
 == Supported annotations
-This section lists the supported annotations for configuring various behaviors in the system. If an annotation is not explicitly set by the user, the system will use the default value.
+This section lists the supported annotations for configuring various behaviors in the system. Add them under `metadata.annotations` on the applicable custom resource. If an annotation is not explicitly set, the system uses the default value.
 
-[cols="1,1,3,1", options="header"]
+[cols="1,1,4,2", options="header"]
 |===
 | Annotation | Type | Description | Default value
 
+|protect.trident.netapp.io/delete-exclusion-list-add
+|string
+|Comma-separated `group/Kind` entries to exclude from ResourceDelete (that is, prevent from being deleted), in addition to the built-in exclusions. For core API kinds, use `Kind` or `/Kind`. Applies to `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore`, `ShutdownSnapshot`, and `AppMirrorRelationship`.
+|Not set
+|protect.trident.netapp.io/delete-exclusion-list-remove
+|string
+|Comma-separated `group/Kind` entries to remove from the ResourceDelete exclusion list, allowing those kinds to be deleted. For example, `route.openshift.io/Route`. For core API kinds, use `Kind` or `/Kind`. Applies to `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore`, `ShutdownSnapshot`, and `AppMirrorRelationship`.
+|Not set
+|protect.trident.netapp.io/restore-namespace-annotations-exclusion-add
+|string
+|Comma-separated namespace annotation keys to exclude from being copied from the archive during restore. Applies to `BackupRestore`, `SnapshotRestore`, `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore`, and `AppMirrorRelationship`.
+|Not set
+|protect.trident.netapp.io/restore-namespace-annotations-exclusion-remove
+|string
+|Comma-separated namespace annotation keys to restore even if they would otherwise be excluded. Applies to `BackupRestore`, `SnapshotRestore`, `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore`, and `AppMirrorRelationship`.
+|Not set
+|protect.trident.netapp.io/restore-skip-all-namespace-annotations
+|string
+|Set to `"true"` to skip copying all namespace annotations from the archive during restore. Applies to `BackupRestore`, `SnapshotRestore`, `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore`, and `AppMirrorRelationship`.
+|Not set
+|protect.trident.netapp.io/restore-skip-all-namespace-labels
+|string
+|Set to `"true"` to skip copying all namespace labels from the archive during restore. Applies to `BackupRestore`, `SnapshotRestore`, `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore`, and `AppMirrorRelationship`.
+|Not set
 | protect.trident.netapp.io/data-mover-timeout-sec
 | string
 | The maximum time (in seconds) allowed for data mover operation to be stalled.

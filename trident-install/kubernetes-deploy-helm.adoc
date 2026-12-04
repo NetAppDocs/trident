@@ -45,7 +45,7 @@ In addition to the link:kubernetes-deploy.html#before-you-begin[deployment prere
 helm repo add netapp-trident https://netapp.github.io/trident-helm-chart
 ----
 
-. Use `helm install` and specify a name for your deployment as in the following example where `100.2610.0` is the version of Trident you are installing.
+. Use `helm install` and specify a name for your deployment. The following example uses Helm chart version `100.2610.0` for Trident 26.10.
 +
 ----
 helm install <name> netapp-trident/trident-operator --version 100.2610.0 --create-namespace --namespace <trident-namespace>
@@ -73,7 +73,7 @@ a|Specify overrides on the command line.
 
 |===
 
-For example, to change the default value of `debug`, run the following command where `100.2610.0` is the version of Trident you are installing:
+For example, to change the default value of `debug`, run the following command using Helm chart version `100.2610.0` for Trident 26.10:
 
 ----
 helm install <name> netapp-trident/trident-operator --version 100.2610.0  --create-namespace --namespace trident --set tridentDebug=true

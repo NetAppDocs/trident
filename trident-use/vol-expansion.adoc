@@ -15,7 +15,7 @@ Trident provides Kubernetes users the ability to expand their volumes after they
 
 == Expand an iSCSI volume
 
-You can expand an iSCSI Persistent Volume (PV) by using the CSI provisioner.
+You can expand an iSCSI PersistentVolumeClaim (PVC) by increasing its requested storage size. Kubernetes and the CSI provisioner then expand the bound Persistent Volume (PV) and its backing storage.
 
 NOTE: iSCSI volume expansion is supported by the `ontap-san`, `ontap-san-economy`, `solidfire-san` drivers and requires Kubernetes 1.16 and later.
 
@@ -73,7 +73,7 @@ pvc-8a814d62-bd58-4253-b0d1-82f2885db671   1Gi        RWO            Delete     
 ----
 
 === Step 3: Define a pod that attaches the PVC
-Attach the PV to a pod for it to be resized. There are two scenarios when resizing an iSCSI PV:
+Attach the PVC to a pod. There are two scenarios when expanding an iSCSI volume:
 
 * If the PV is attached to a pod, Trident expands the volume on the storage backend, rescans the device, and resizes the filesystem.
 * When attempting to resize an unattached PV, Trident expands the volume on the storage backend. After the PVC is bound to a pod, Trident rescans the device and resizes the filesystem. Kubernetes then updates the PVC size after the expand operation has successfully completed.
@@ -102,9 +102,9 @@ VolumeMode:    Filesystem
 Mounted By:    ubuntu-pod
 ----
 
-=== Step 4: Expand the PV
+=== Step 4: Expand the PVC
 
-To resize the PV that has been created from 1Gi to 2Gi, edit the PVC definition and update the `spec.resources.requests.storage` to 2Gi.
+To expand the PVC from 1Gi to 2Gi, edit the PVC and update `spec.resources.requests.storage` to `2Gi`.
 
 ----
 kubectl edit pvc san-pvc
@@ -160,7 +160,7 @@ tridentctl get volumes -n trident
 
 == Expand an FC volume
 
-You can expand an FC Persistent Volume (PV) by using the CSI provisioner.
+You can expand an FC PersistentVolumeClaim (PVC) by increasing its requested storage size. Kubernetes and the CSI provisioner then expand the bound Persistent Volume (PV) and its backing storage.
 
 NOTE: FC volume expansion is supported by the `ontap-san` driver and requires Kubernetes 1.16 and later.
 
@@ -218,7 +218,7 @@ pvc-8a814d62-bd58-4253-b0d1-82f2885db671   1Gi        RWO            Delete     
 ----
 
 === Step 3: Define a pod that attaches the PVC
-Attach the PV to a pod for it to be resized. There are two scenarios when resizing an FC PV:
+Attach the PVC to a pod. There are two scenarios when expanding an FC volume:
 
 * If the PV is attached to a pod, Trident expands the volume on the storage backend, rescans the device, and resizes the filesystem.
 * When attempting to resize an unattached PV, Trident expands the volume on the storage backend. After the PVC is bound to a pod, Trident rescans the device and resizes the filesystem. Kubernetes then updates the PVC size after the expand operation has successfully completed.
@@ -247,9 +247,9 @@ VolumeMode:    Filesystem
 Mounted By:    ubuntu-pod
 ----
 
-=== Step 4: Expand the PV
+=== Step 4: Expand the PVC
 
-To resize the PV that has been created from 1Gi to 2Gi, edit the PVC definition and update the `spec.resources.requests.storage` to 2Gi.
+To expand the PVC from 1Gi to 2Gi, edit the PVC and update `spec.resources.requests.storage` to `2Gi`.
 
 ----
 kubectl edit pvc san-pvc
@@ -309,7 +309,7 @@ Trident supports volume expansion for NFS PVs provisioned on `ontap-nas`, `ontap
 
 === Step 1: Configure the StorageClass to support volume expansion
 
-To resize an NFS PV, the admin first needs to configure the storage class to allow volume expansion by setting the `allowVolumeExpansion` field to `true`:
+To expand an NFS PVC, the admin first needs to configure the storage class to allow volume expansion by setting the `allowVolumeExpansion` field to `true`:
 
 ----
 cat storageclass-ontapnas.yaml
@@ -360,9 +360,9 @@ NAME                                       CAPACITY   ACCESS MODES   RECLAIM POL
 pvc-08f3d561-b199-11e9-8d9f-5254004dfdb7   20Mi       RWO            Delete           Bound    default/ontapnas20mb   ontapnas                 2m42s
 ----
 
-=== Step 3: Expand the PV
+=== Step 3: Expand the PVC
 
-To resize the newly created 20 MiB PV to 1 GiB, edit the PVC and set `spec.resources.requests.storage` to 1 GiB:
+To expand the newly created 20 MiB PVC to 1 GiB, edit the PVC and set `spec.resources.requests.storage` to `1Gi`:
 
 ----
 kubectl edit pvc ontapnas20mb

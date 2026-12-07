@@ -862,7 +862,7 @@ IMPORTANT: Kubernetes 1.27 is now supported in Trident. Upgrade Trident prior to
 .Trident
 * Added support for SMB volumes with Amazon FSx for NetApp ONTAP to the ontap-nas storage driver.
 * Added support for NTFS permissions when using SMB volumes.
-* Added support for storage pools for GCP volumes with CVS service level.
+* Added support for storage pools for Google Cloud volumes with different service levels.
 * Added support for optional use of flexgroupAggregateList when creating FlexGroups with the ontap-nas-flexgroup storage driver.
 * Improved performance for the ontap-nas-economy storage driver when managing multiple FlexVol volumes
 * Enabled dataLIF updates for all ONTAP NAS storage drivers.
@@ -950,7 +950,7 @@ Use of non-multipathing configuration or use of `find_multipaths: yes` or `find_
 
 === Removals 
 
-* AWS CVS driver (deprecated since 22.04) has been removed.
+* The legacy AWS cloud volume driver (deprecated in 22.04) has been removed.
 
 * Kubernetes 
 
@@ -1033,7 +1033,7 @@ Trident REST interface can listen and serve only at 127.0.0.1 or [::1] addresses
 WARNING: The v21.10.0 release has an issue that can put the Trident controller into a CrashLoopBackOff state when a node is removed and then added back to the Kubernetes cluster. This issue is fixed in v21.10.1 (GitHub issue 669).
 
 === Fixes
-* Fixed potential race condition when importing a volume on a GCP CVS backend resulting in failure to import.
+* Fixed a potential race condition that could cause volume import to fail on a Google Cloud storage backend.
 * Fixed an issue that can put the Trident controller into a CrashLoopBackOff state when a node is removed and then added back to the Kubernetes cluster (GitHub issue 669).
 * Fixed issue where SVMs were no longer discovered if no SVM name was specified (GitHub issue 612).
 
@@ -1055,8 +1055,8 @@ WARNING: The v21.10.0 release has an issue that can put the Trident controller i
 
 === Enhancements
 
-* Added support for `unixPermissions` option to GCP-CVS Performance volumes.
-* Added support for scale-optimized CVS volumes in GCP in the range 600 GiB to 1 TiB.
+* Added support for the `unixPermissions` option on Performance service-level volumes in Google Cloud.
+* Added support for scale-optimized volumes on Google Cloud in the range 600 GiB to 1 TiB.
 * Kubernetes-related enhancements:
 ** Added support for Kubernetes 1.22.
 ** Enabled the Trident operator and Helm chart to work with Kubernetes 1.22 (GitHub issue 628).
